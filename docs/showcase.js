@@ -15,7 +15,7 @@ const screenDialog=document.querySelector('#screen')
 const film=screenDialog.querySelector('video')
 const play=document.querySelector('#play')
 play.addEventListener('click',()=>{
-  if(!film.getAttribute('src')) film.src='media/teaser.mp4'
+  if(!film.getAttribute('src')) film.src='media/teaser.mp4?edition=community'
   screenDialog.showModal()
   film.play().catch(()=>{})
 })
@@ -24,4 +24,20 @@ screenDialog.addEventListener('click',e=>{ if(e.target===screenDialog)screenDial
 screenDialog.addEventListener('close',()=>{
   film.pause()
   play.focus({preventScroll:true})
+})
+
+const group=document.querySelector('#group-number')
+const copyResult=document.querySelector('#copy-result')
+document.querySelector('#copy-group').addEventListener('click',async()=>{
+  try{
+    await navigator.clipboard.writeText(group.textContent.trim())
+    copyResult.textContent='群号已复制，打开 QQ 搜群就能找到我们。'
+  }catch{
+    const range=document.createRange()
+    range.selectNodeContents(group)
+    const selected=window.getSelection()
+    selected?.removeAllRanges()
+    selected?.addRange(range)
+    copyResult.textContent='可以长按群号复制，再打开 QQ 搜群。'
+  }
 })
