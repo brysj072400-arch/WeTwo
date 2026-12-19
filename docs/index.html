@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#080f29">
+  <title>我们俩 WeTwo · 两千公里，今晚见</title>
+  <meta name="description" content="一个开源的双人空间。一人点亮一颗星，两个屏幕看同一场极光。来写一句邀请，或和我们一起做插件。">
+  <meta property="og:title" content="我们俩 WeTwo · 两千公里，今晚见">
+  <meta property="og:image" content="https://brysj072400-arch.github.io/WeTwo/media/hero.webp">
+  <link rel="icon" href="media/icon.png">
+  <link rel="stylesheet" href="showcase.css">
+</head>
+<body>
+  <header>
+    <a class="brand" href="#top"><img src="media/icon.png" width="35" height="35" alt="">我们俩 <em>WeTwo</em></a>
+    <nav><a href="#sky">点亮极光</a><a href="#join">参与共建</a><a href="https://github.com/brysj072400-arch/WeTwo">GitHub ↗</a></nav>
+  </header>
+  <main id="top">
+    <section class="hero">
+      <div class="headline">
+        <span class="kicker"><i></i> WE TWO <b>✦</b> 开源共建计划</span>
+        <h1>两千公里，<br><span>今晚见。</span></h1>
+        <p>给两个人的日常，留一片能一起点亮的天空。<br class="desktop">把你们的小习惯，做成下一个双人插件。</p>
+        <div class="actions"><button type="button" id="play">▶　看预告 · 24 秒</button><a href="#sky">试着点亮两颗星 ↓</a></div>
+      </div>
+      <img class="phones" src="media/phones.webp" alt="我们俩的首页和双人极光插件" fetchpriority="high" width="1000" height="1160">
+    </section>
+    <section id="sky" aria-labelledby="story">
+      <div class="veil"></div>
+      <div class="pair">
+        <span class="kicker">双人极光　/　单机体验</span>
+        <h2 id="story" aria-live="polite">想和你一起看极光。</h2>
+        <p id="hint">分别点亮两颗星，看看会发生什么。</p>
+      </div>
+      <div class="stars">
+        <button aria-label="点亮蓝色星星" aria-pressed="false" data-color="蓝色"><span aria-hidden="true">✦</span>你的一颗</button>
+        <button aria-label="点亮金色星星" aria-pressed="false" data-color="金色"><span aria-hidden="true">✦</span>我的一颗</button>
+      </div>
+      <a class="try" href="https://github.com/brysj072400-arch/WeTwo#用两个窗口试试看">在电脑上试用双账号版 ↗</a>
+    </section>
+    <section id="join">
+      <span class="kicker">OPEN SOURCE　 /　 MIT</span>
+      <h2>下一次，换你来。</h2>
+      <p>说说你最想和另一个人，隔着屏幕做的那件事。</p>
+      <div class="routes">
+        <a href="https://github.com/brysj072400-arch/WeTwo/discussions/4"><b>01　/　聊想法 ↗</b><strong>许一个愿望</strong>从一个日常瞬间开始，再一起想办法。</a>
+        <a href="https://github.com/brysj072400-arch/WeTwo/issues/1"><b>02　/　写文字 ↗</b><strong>写一句邀请</strong>用 26 个字，约另一个人来看看星星。</a>
+        <a href="https://github.com/brysj072400-arch/WeTwo/issues/3"><b>03　/　做插件 ↗</b><strong>共创月光便签</strong>让今晚写的那句话，等月亮升起再拆开。</a>
+      </div>
+      <aside><code>npm run plugin:new -- moon-note</code><a href="https://github.com/brysj072400-arch/WeTwo/blob/main/docs/PLUGINS.md">插件指南 ↗</a></aside>
+    </section>
+  </main>
+  <footer><span>WeTwo　·　我们俩</span><a href="https://github.com/brysj072400-arch/WeTwo/issues/new/choose">提建议</a><a href="https://github.com/brysj072400-arch/WeTwo/releases">下载版本</a><a href="https://github.com/brysj072400-arch/WeTwo/blob/main/CONTRIBUTING.md">参与开发</a></footer>
+  <dialog id="screen" aria-label="两千公里，今晚见">
+    <button id="close" aria-label="关闭预告">×</button>
+    <video controls playsinline preload="none" poster="media/poster.webp" aria-label="我们俩 24 秒共建预告，画面内有中文字幕和音乐"></video>
+  </dialog>
+  <script src="showcase.js"></script>
+</body>
+</html>

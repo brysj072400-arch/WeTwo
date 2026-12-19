@@ -4,7 +4,7 @@
 
 **一人点亮一颗星，两部手机就能一起看极光。** 想跟喜欢的人养一只小狐狸、交换一幅星光画，或者给未来的自己寄一封信？把它们放在自己能够管理的双人空间里。
 
-[想法讨论](https://github.com/brysj072400-arch/WeTwo/discussions) · [反馈问题](https://github.com/brysj072400-arch/WeTwo/issues/new/choose) · [认领第一个任务](https://github.com/brysj072400-arch/WeTwo/issues?q=is%3Aopen+label%3A%22good+first+issue%22) · [提交改动](CONTRIBUTING.md) · [查看版本](https://github.com/brysj072400-arch/WeTwo/releases)
+[看预告 · 点亮两颗星](https://brysj072400-arch.github.io/WeTwo/) · [想法讨论](https://github.com/brysj072400-arch/WeTwo/discussions/4) · [反馈问题](https://github.com/brysj072400-arch/WeTwo/issues/new/choose) · [认领第一个任务](https://github.com/brysj072400-arch/WeTwo/issues?q=is%3Aopen+label%3A%22good+first+issue%22) · [提交改动](CONTRIBUTING.md) · [查看版本](https://github.com/brysj072400-arch/WeTwo/releases)
 
 ![两位演示用户先后点亮星星，两个页面同时出现极光](docs/media/aurora.webp)
 
@@ -23,6 +23,8 @@ npm run demo
 演示仅监听本机随机端口，正常按 Ctrl+C 退出后清理临时目录。请使用虚构内容。在 Windows PowerShell 遇到脚本策略限制，可用 `npm.cmd` 代替 `npm`。
 
 ### 用自己的方式参与
+
+欢迎认领 [写一句新邀请](https://github.com/brysj072400-arch/WeTwo/issues/1)、[小屏体验](https://github.com/brysj072400-arch/WeTwo/issues/2) 或 [共创定时便签](https://github.com/brysj072400-arch/WeTwo/issues/3)。
 
 | 有什么想法 | 从哪里开始 |
 | --- | --- |
