@@ -1,0 +1,76 @@
+<script setup lang="ts">
+import { ref } from 'vue'
+import { api, ApiError } from '../../src/client/lib/session.js'
+import { useLiveRefresh } from '../../src/client/lib/live-updates.js'
+import { messageOf } from '../../src/client/lib/ui.js'
+import info from './plugin.json'
+
+type Note = { body: string; revision: number }
+const current = ref<Note>()
+const draft = ref('')
+const editing = ref(false)
+const base = ref(0)
+const busy = ref(false)
+const error = ref('')
+const url = '/api/__ID__/'
+function accept(note: Note) {
+  if (!current.value || current.value.revision <= note.revision) current.value = note
+}
+async function refresh() {
+  try {
+    accept(await api<Note>(url))
+    if (!editing.value) error.value = ''
+  } catch (issue) { error.value = messageOf(issue) }
+}
+function edit() {
+  const note = current.value
+  if (!note) return
+  draft.value = note.body
+  base.value = note.revision
+  error.value = ''
+  editing.value = true
+}
+async function save() {
+  if (busy.value || !current.value || base.value !== current.value.revision) return
+  busy.value = true
+  try {
+    const note = await api<Note>(url, 'PUT', { body: draft.value.trim(), revision: base.value })
+    accept(note)
+    editing.value = false
+    error.value = ''
+  } catch (issue) {
+    error.value = messageOf(issue)
+    if (issue instanceof ApiError && issue.status === 409) await refresh()
+  } finally { busy.value = false }
+}
+useLiveRefresh('__ID__', refresh, 30)
+</script>
+<template>
+  <section class="panel shared-note" :aria-label="info.name">
+    <h2>{{ info.name }}</h2>
+    <p v-if="current" aria-live="polite">{{ current.body || '你们想在这里留下一句什么话？' }}</p>
+    <p v-if="error" role="status">{{ error }}</p>
+    <button v-if="error" class="button outline" type="button" @click="refresh">查看最新便签</button>
+    <template v-if="editing && current">
+      <textarea v-model="draft" :disabled="busy" aria-label="便签内容" rows="3" maxlength="140"></textarea>
+      <div v-if="base !== current.revision" role="status">
+        <p>上方是刚更新的便签。你可以参考它继续修改草稿。</p>
+        <button type="button" class="button outline" @click="base = current.revision; error = ''">已看过，保留草稿</button>
+      </div>
+      <div class="note-row">
+        <button class="button outline" type="button" :disabled="busy" @click="editing = false; error = ''">取消</button>
+        <button class="button primary" type="button"
+          :disabled="busy || base !== current.revision || current.body === draft.trim()" @click="save">
+          {{ draft.trim() ? '保存便签' : '清空便签' }}
+        </button>
+      </div>
+    </template>
+    <button v-else-if="current" type="button" class="button outline" @click="edit">写便签</button>
+  </section>
+</template>
+<style scoped>
+.shared-note { padding: 20px; display: grid; gap: 12px; min-width: 0; }
+.shared-note p { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.65; }
+.shared-note textarea { resize: vertical; width: 100%; min-width: 0; font: inherit; padding: 12px; border-radius: 16px; }
+.note-row { display: flex; justify-content: flex-end; gap: 10px; flex-wrap: wrap; }
+</style>

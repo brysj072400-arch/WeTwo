@@ -1,0 +1,11 @@
+<resources>
+    <string name="app_name">我们俩</string>
+    <style name="AppTheme" parent="android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">#11162E</item>
+        <item name="android:colorAccent">#236DF2</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:statusBarColor">#11162E</item>
+        <item name="android:navigationBarColor">#11162E</item>
+        <item name="android:windowActionModeOverlay">true</item>
+    </style>
+</resources>

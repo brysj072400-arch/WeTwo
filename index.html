@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+    <meta name="theme-color" content="#11162e" />
+    <meta name="xiaowu-android" content="13" />
+    <meta name="color-scheme" content="light" />
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" href="/icon-192.png" />
+    <link rel="apple-touch-icon" href="/icon-180.png" />
+    <title>我们俩</title>
+    <style>
+      body { margin:0; background:#0b1029; }
+      .startup-screen { min-height:100vh; min-height:100dvh; display:grid; place-content:center; color:#fff8f8; font-family:system-ui,sans-serif; background:linear-gradient(#11162e,#24214d,#11162e); }
+      .startup-postcard { display:grid; justify-items:center; gap:18px; text-align:center; max-width:calc(100vw - 40px); }
+      .startup-art { width:100px; height:100px; border-radius:30%; background:linear-gradient(145deg,#4026b2,#8651ee 39%,#f269a7 78%,#ffad8b); box-shadow:inset 0 1px 2px #ffffff90,0 12px 34px #0b103c73; }
+      .startup-art::before { content:''; display:block; width:100%; height:100%; background:center / 86% no-repeat url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%2218%2018%2072%2072%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cpath%20fill%3D%22%23fffbf2%22%20d%3D%22M54%2079C41%2071%2025%2061%2025%2046C25%2031%2043%2024%2054%2038L62%2048C66%2053%2070%2052%2074%2049C71%2060%2061%2060%2055%2053L48%2045C41%2036%2032%2041%2034%2050C36%2059%2047%2068%2054%2073C63%2067%2075%2057%2081%2046C83%2059%2066%2073%2054%2079Z%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cpath%20class%3D%22pair-star%22%20fill%3D%22%23fffbf2%22%20d%3D%22M68%2024Q69.8%2035%2080%2037Q69.8%2038.4%2068%2050Q66.2%2038.4%2056%2037Q66.2%2035%2068%2024Z%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3C%2Fsvg%3E"); }
+      .startup-caption strong { display:block; font:600 26px/1.25 system-ui,sans-serif; letter-spacing:.08em; }
+      .startup-caption span { display:block; color:#e2dff3; font-size:13px; margin-top:6px; }
+      .startup-screen .startup-retry { position:absolute; bottom:max(18px, calc(env(safe-area-inset-bottom) + 10px)); padding:12px 18px; border-radius:99px; color:#172341; background:#fffaf3; text-decoration:none; visibility:hidden; animation:startup-retry 1ms step-end 8s forwards; left:50%; transform:translateX(-50%); }
+      .startup-announcement { position:absolute; width:1px; height:1px; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+      @media(prefers-reduced-motion:no-preference) { .startup-art { animation:moonrise 2.6s ease-in-out alternate infinite; } }
+      @keyframes moonrise { from { transform:translateY(4px); } to { transform:translateY(-4px); } }
+      @media (max-height:320px){ .startup-postcard { gap:8px; } .startup-art { height:74px; width:74px; } }
+      @keyframes startup-retry { to { visibility: visible; } }
+    </style>
+  </head>
+  <body>
+    <div id="app">
+      <div class="startup-screen">
+        <div class="startup-postcard"><div class="startup-art" aria-hidden="true"></div><div class="startup-caption"><strong>我们俩</strong><span>平常的一天，也值得一起记住。</span></div></div>
+        <span class="startup-announcement" role="status">正在打开我们俩</span>
+        <a class="startup-retry" href="">重新连接</a>
+      </div>
+    </div>
+    <script type="module" src="/src/client/main.ts"></script>
+  </body>
+</html>

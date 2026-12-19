@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="startup_welcome_lines">
+        <item>平常的一天，也值得一起记住。</item>
+        <item>想说的话，可以慢慢说。</item>
+        <item>给今天留一点一起发呆的时间。</item>
+        <item>你分享的小事，我也想好好听。</item>
+    </string-array>
+    <string name="startup_slow">再等片刻，或重新连接。</string>
+    <string name="startup_error">暂时连不上小屋，请检查网络后重试。</string>
+    <string name="startup_retry">重新连接</string>
+</resources>

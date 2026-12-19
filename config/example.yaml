@@ -1,0 +1,35 @@
+# 复制为 config/config.yaml 后按你的部署环境调整。演示环境另用临时目录。
+version: 1
+app:
+  name: 我们俩
+  timezone: Asia/Shanghai
+  welcome: 欢迎回来
+server:
+  port: 4321
+  httpsOrigins: []
+access:
+  sessionDays: 30
+theme:
+  background: '#f6f5fa'
+  surface: '#ffffff'
+  ink: '#191824'
+  muted: '#605f76'
+  accent: '#954162'
+  soft: '#fae5e9'
+  border: '#ebe4ee'
+  radius: 21
+  touchSize: 48
+  font: system
+  shadow: gentle
+plugins:
+  dashboard: { enabled: true }
+  messages: { enabled: true }
+  gallery: { enabled: true }
+  interactions: { enabled: true }
+  journal: { enabled: true }
+  message-push: { enabled: true }
+  pet: { enabled: true }
+  settings: { enabled: true }
+  together: { enabled: true }
+  wish-wall: { enabled: true }
+  aurora: { enabled: true }

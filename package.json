@@ -1,0 +1,59 @@
+{
+  "name": "wetwo",
+  "version": "1.3.0-preview.1",
+  "private": true,
+  "type": "module",
+  "description": "我们俩 · 自托管的双人空间，欢迎一起做插件",
+  "engines": {
+    "node": ">=24.15 <25"
+  },
+  "scripts": {
+    "plugins:check": "node scripts/discover-plugins.mjs",
+    "build": "npm run plugins:check && vue-tsc --noEmit -p tsconfig.json && tsc -p tsconfig.server.json && vite build",
+    "start": "node dist/server/src/server/main.js",
+    "setup": "node dist/server/src/server/cli.js setup",
+    "reset-password": "node dist/server/src/server/cli.js reset-password",
+    "doctor": "node dist/server/src/server/cli.js doctor",
+    "backup:key": "node dist/server/src/server/cli.js backup-key",
+    "backup": "node dist/server/src/server/cli.js backup",
+    "restore": "node dist/server/src/server/cli.js restore",
+    "test": "npm run build && node --test tests/integration.test.mjs tests/features.test.mjs tests/service-worker.test.mjs tests/sky.test.mjs tests/invitations.test.mjs",
+    "test:browser": "node --test tests/browser.test.mjs tests/features.browser.test.mjs tests/community.browser.test.mjs",
+    "demo": "node scripts/demo.mjs",
+    "plugin:new": "node scripts/new-plugin.mjs",
+    "test:words": "node --test tests/invitations.test.mjs",
+    "test:sky": "node --test tests/sky.test.mjs"
+  },
+  "dependencies": {
+    "@fastify/cookie": "11.1.5",
+    "@fastify/multipart": "10.1.9",
+    "@fastify/rate-limit": "11.3.0",
+    "@fastify/static": "11.0.0",
+    "@lucide/vue": "1.81.0",
+    "age-encryption": "0.3.1",
+    "ajv": "8.20.0",
+    "fastify": "5.12.8",
+    "justified-layout": "4.1.0",
+    "libheif-js": "1.23.5",
+    "photoswipe": "5.4.4",
+    "sharp": "0.35.5",
+    "tar-stream": "3.3.0",
+    "vant": "4.10.2",
+    "vue": "3.5.46",
+    "vue-router": "4.6.5",
+    "web-push": "4.0.0",
+    "yaml": "2.9.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.1",
+    "@types/node": "24.19.4",
+    "@types/tar-stream": "3.1.5",
+    "@types/web-push": "3.6.4",
+    "@vitejs/plugin-vue": "6.0.11",
+    "typescript": "5.9.3",
+    "vite": "8.4.0",
+    "vue-tsc": "3.3.14"
+  },
+  "license": "MIT"
+}
+

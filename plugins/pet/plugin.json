@@ -1,0 +1,7 @@
+{
+  "id": "pet",
+  "name": "共同宠物",
+  "version": "1.0.0",
+  "apiVersion": 1,
+  "client": true
+}

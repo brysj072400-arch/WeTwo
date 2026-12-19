@@ -1,0 +1,42 @@
+import { definePlugin, HttpError } from '../../src/server/sdk.js'
+
+type Note = { body: string; revision: number }
+
+export default definePlugin({
+  defaults: {},
+  schema: { type: 'object', additionalProperties: false },
+  migrations: [`
+    CREATE TABLE __TABLE___note (
+      id INTEGER PRIMARY KEY CHECK(id=1),
+      body TEXT NOT NULL,
+      revision INTEGER NOT NULL
+    ) STRICT;
+    INSERT INTO __TABLE___note VALUES (1, '', 0);
+  `],
+  mount({ routes, storage: { db, table }, events }) {
+    const notes = table('note')
+    const read = db.prepare(`SELECT body, revision FROM ${notes} WHERE id=1`)
+    const change = db.prepare(`UPDATE ${notes} SET body=?, revision=revision+1 WHERE id=1 AND revision=?`)
+    routes.get('/', async () => read.get())
+    routes.put<{ Body: Note }>('/', {
+      config: { rateLimit: { max: 30, timeWindow: '1 minute' } },
+      schema: { body: {
+        type: 'object', required: ['body', 'revision'], additionalProperties: false,
+        properties: {
+          body: { type: 'string', maxLength: 140 },
+          revision: { type: 'integer', minimum: 0, maximum: Number.MAX_SAFE_INTEGER }
+        }
+      } }
+    }, async request => {
+      const { body, revision } = request.body
+      const current = read.get() as Note
+      const next = body.trim()
+      if (current.body === next) return current
+      if (!change.run(next, revision).changes) {
+        throw new HttpError(409, '对方刚刚更新了便签，你的草稿还在。')
+      }
+      events.publish('__ID__.changed.v1', {})
+      return read.get()
+    })
+  }
+})

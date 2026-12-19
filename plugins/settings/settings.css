@@ -1,0 +1,38 @@
+.settings-page { max-width:860px; margin-inline:auto; display:grid; gap:14px; }
+.settings-hero { border:1px solid #ead6cc; border-radius:var(--radius); background:var(--section-dashboard,linear-gradient(120deg,#fff8ee,#f2deda)); padding:17px 20px; display:flex; align-items:center; gap:13px; }
+.settings-hero h1 { font:700 clamp(27px,4.5vw,40px)/1.2 var(--display-font); margin:2px 0 5px; }
+.settings-hero p,.settings-section-heading p,.surface-meta p,.module-copy p,.settings-footnote { color:var(--muted); font-size:13px; line-height:1.5; }
+.settings-hero-mark,.settings-section-icon,.module-indicator { display:grid; place-items:center; flex:none; color:var(--accent); background:var(--soft); border-radius:13px; width:40px; height:40px; }
+.settings-kicker,.settings-signoff { display:none; }
+.settings-section-heading { display:flex; align-items:center; gap:11px; margin-bottom:14px; }
+.settings-section-heading h2 { font-size:17px; margin-bottom:3px; }
+.surface-setting { display:grid; grid-template-columns:54px minmax(0,1fr) auto; gap:7px 10px; align-items:center; padding:11px 0; border-top:1px solid var(--border); }
+.surface-preview { width:54px; height:42px; border-radius:10px; border:1px solid var(--border); display:grid; place-items:center; }
+.surface-preview span,.surface-preview i { display:none; }
+.surface-meta h3,.module-copy h3 { margin:0; font-size:14px; }
+.palette-choices { display:flex; flex-wrap:wrap; align-items:center; gap:4px; }
+.palette-dot,.reset-color,.custom-color { display:inline-grid; place-items:center; width:44px; height:44px; border:1px solid var(--border); border-radius:11px; background:var(--swatch,var(--surface)); cursor:pointer; }
+.palette-dot[aria-pressed=true] { color:#723942; border:2px solid var(--accent); }
+.custom-color input { cursor:pointer; width:39px; padding:4px; min-height:39px; }
+.module-list { list-style:none; padding:0; margin:0; }
+.module-row { display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:center; gap:11px; padding-block:10px; border-top:1px solid var(--border); }
+.module-switch input { width:24px; height:24px; cursor:pointer; }
+.module-switch { display:grid; place-items:center; min-width:48px; min-height:48px; }
+.settings-footnote,.settings-error { margin-top:8px; }
+@media(max-width:720px) { .surface-setting { grid-template-columns:49px minmax(0,1fr); } .palette-choices { grid-column:1 / -1; } }
+@media(max-width:465px) { .palette-choices { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); } .palette-dot,.reset-color,.custom-color { width:100%; } }
+.settings-search { display:flex; align-items:center; gap:8px; padding-inline:12px; min-height:var(--touch); color:var(--muted); background:var(--surface); border:1px solid var(--border); border-radius:12px; }
+.settings-search input { color:var(--ink); background:transparent; border:0; min-width:0; flex:1; min-height:var(--touch); font:inherit; }
+.settings-page .local-appearance { display:grid; gap:13px; margin-bottom:14px; }
+.local-appearance h2 { font-size:17px; }
+.appearance-buttons { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.appearance-buttons button,.motion-toggle { display:flex; align-items:center; justify-content:space-between; cursor:pointer; min-height:48px; font-size:15px; font-weight:640; }
+.appearance-buttons button { border-radius:17px; padding:30px 16px 12px; border:0; }
+.appearance-buttons .sky-night { background:radial-gradient(circle at 76% 31%,#ffdfa9 0 6px,transparent 7px),linear-gradient(162deg,#14193b,#35477b 62%,#ea919c); color:white; }
+.appearance-buttons .sky-day { background:radial-gradient(circle at 76% 31%,#fffef7 0 7px,transparent 8px),linear-gradient(162deg,#f6d6c9,#fff0df); color:#6f3343; }
+.appearance-buttons button[aria-pressed=true] { outline:2px solid var(--accent); outline-offset:2px; }
+.motion-toggle { background:none; border:none; padding:0; }
+.motion-toggle i { height:24px; width:43px; padding:3px; border-radius:20px; background:var(--muted); }
+.motion-toggle i::before { content:''; display:block; width:18px; height:18px; background:white; border-radius:50%; }
+.motion-toggle[aria-checked=true] i { background:var(--accent); }
+.motion-toggle[aria-checked=true] i::before { transform:translateX(19px); }

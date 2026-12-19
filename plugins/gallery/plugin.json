@@ -1,0 +1,7 @@
+{
+  "apiVersion": 1,
+  "client": true,
+  "name": "时光相册",
+  "version": "1.0.0",
+  "id": "gallery"
+}
