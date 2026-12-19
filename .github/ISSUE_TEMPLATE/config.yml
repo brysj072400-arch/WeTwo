@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 和大家聊聊
+    url: https://github.com/brysj072400-arch/WeTwo/discussions
+    about: 讨论想法、提问或展示你做的双人空间。
+  - name: 私下报告安全问题
+    url: https://github.com/brysj072400-arch/WeTwo/security/advisories/new
+    about: 可能涉及私人数据的问题请单独报告。

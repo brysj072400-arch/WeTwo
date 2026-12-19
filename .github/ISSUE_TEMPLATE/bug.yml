@@ -1,0 +1,28 @@
+name: 报告使用问题
+description: 某个操作不顺畅或没按预期完成
+title: "[体验] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: 请用虚构内容重现。不要上传真实对话、照片、账号、访问地址或日志原件。
+  - type: input
+    id: version
+    attributes:
+      label: 版本与设备
+      placeholder: "例如 1.3.0-preview.1，安卓手机，浏览器或 App"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 怎样能重现
+      description: 分别写出两边的操作和网络状态。
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: 你期待看到什么，实际发生了什么
+    validations:
+      required: true

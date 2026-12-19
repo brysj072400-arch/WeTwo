@@ -2,6 +2,31 @@
 
 小屋的核心负责认证、SQLite、路由和配置。业务从 `plugins/<id>/` 注册。插件是本机受信任代码，共用服务进程和 SQLite 连接。可通过插件路由、首页插槽、事件和能力接口扩展功能。
 
+## 从可以用的双人便签开始
+
+先用 Node.js 24.15+ 的 24.x 安装依赖。以下命令在项目根目录执行，插件名可替换，已有目录会保留。
+
+```sh
+npm run plugin:new -- moon-note
+npm run build
+npm run demo -- moon-note
+```
+
+两个窗口分别登录，进入「一起」试着同时编辑。服务端保留一张共享便签与版本号。另一方先保存后，原来的草稿保留在当前页面里，读过新版本才可以继续写入。清空便签可移除正文。
+
+| 文件 | 用来做什么 |
+| --- | --- |
+| `plugin.json` | 声明插件 ID、中文名、版本和客户端支持 |
+| `Card.vue` | 调整卡片、输入、保存和错误处理 |
+| `client.ts` | 用 `placement` 选择首页 home 或一起 together |
+| `server.ts` | 增加接口、输入校验、存储和更新通知 |
+
+带客户端的插件会自动注册实时主题。用 `events.publish('moon-note.changed.v1', {})` 告知页面有变化，客户端用 `useLiveRefresh('moon-note', refresh, 30)` 读取新状态。页面会轮询兜底。内置模块可以声明额外事件。所有客户端插件在同一版本内构建，变更后需要重新构建和重启。插件与服务进程共享权限，请先审阅插件源码。
+
+长期使用时，在 `config/config.yaml` 的 `plugins` 下加一行 `moon-note: { enabled: true }`。启用后，双方可以在设置页使用共享开关。配置未指定的新增插件默认关闭。插件 ID 的限制见 [发现脚本](../scripts/discover-plugins.mjs)。
+
+[双人极光](../plugins/aurora) 示范两人各自有状态、当天有效和撤回。可以单改 [邀请语](../plugins/aurora/invitations.json)，每条 1 到 26 个字。运行 `npm run test:words` 检查格式。
+
 ## 加一个服务端插件
 
 在 `plugins/shared-counter/plugin.json` 写入以下清单。ID 与目录名一致，使用小写字母、数字和连字符，以字母开头。`platform`、`auth`、`health`、`bootstrap` 保留给核心。`apiVersion` 采用数值 `1`，`version` 使用三段数字。
@@ -79,3 +104,4 @@ export default definePlugin<Options>({
 - **能力**　`capabilities.provide(name, implementation)` 返回释放函数。调用方可在处理请求时用 `capabilities.get<T>(name)` 查找，未提供时自行降级。读取请求时再查找，避免依赖挂载顺序。
 - **本地模型**　后续可加提供 `ai.text.generate.v1` 的服务端插件，默认只连接 Windows 本机模型，设置请求超时和最大输入，等用户选择是否将选中的内容发送给模型。首版的能力注册器可直接复用。
 - **数据和备份**　插件的 SQLite 表随数据库快照备份。相册原图有专用备份读取规则；新插件如需写独立文件，须同时实现对应的备份与恢复逻辑。
+

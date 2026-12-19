@@ -1,0 +1,40 @@
+name: WeTwo checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      XIAOWU_PLAYWRIGHT_CHROMIUM: '1'
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - name: 本机临时账号演示
+        run: npm run demo
+        env:
+          WETWO_SMOKE: '1'
+      - run: npx playwright install --with-deps chromium
+      - name: 两台手机同步、撤回与重访
+        run: node --test tests/community.browser.test.mjs
+      - name: 从零生成一个双人插件
+        run: |
+          npm run plugin:new -- moon-note
+          npm run build
+          npm run demo -- moon-note
+          node --test tests/community.browser.test.mjs
+        env:
+          WETWO_SMOKE: '1'
+          WETWO_TEMPLATE_TEST: '1'

@@ -1,0 +1,32 @@
+name: 提一个新玩法
+description: 描述一件两个人想一起做的事
+title: "[共创] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: moment
+    attributes:
+      label: 在什么时刻会想用它
+      placeholder: 两个人在不同城市下班，想一起听一会儿对方那边的雨。
+    validations:
+      required: true
+  - type: textarea
+    id: flow
+    attributes:
+      label: 你做什么，对方会看见什么
+      description: 也说说如果对方没空，怎样稍后继续或退出。请用虚构示例。
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: 第一版做成什么样就够用了
+  - type: dropdown
+    id: help
+    attributes:
+      label: 你想怎么参与
+      options:
+        - 分享想法
+        - 试用和反馈
+        - 设计或写文字
+        - 写代码
