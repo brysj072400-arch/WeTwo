@@ -2,6 +2,7 @@
 import { computed, ref, watch } from 'vue'
 import { Camera, Check, Pencil, RotateCcw } from '@lucide/vue'
 import Shoreline from './Shoreline.vue'
+import { useSeason } from '../../src/client/seasons/season.js'
 import { flash, lights } from '../interactions/sky-state.js'
 import { daylight } from '../../src/client/lib/atmosphere.js'
 import EditDate from './EditDate.vue'
@@ -14,6 +15,7 @@ import type { Photo, PhotoList } from '../gallery/types.js'
 import { firstPhotos } from '../gallery/first-page.js'
 
 const editing = ref(false)
+const { active: season, greeting } = useSeason()
 const picking = ref(false)
 const saving = ref(false)
 const loading = ref(false)
@@ -68,8 +70,11 @@ async function save() {
 <template>
   <section class="hero night-cover" :data-lights="lights">
     <img v-if="current && !failed || daylight" class="cover-art" :src="cover" alt="" fetchpriority="high" decoding="async" @error="failed = current ?? ''" />
-    <Shoreline :photo="!!(current && !failed) || daylight" :lights="lights" :pulse="flash" />
-    <div class="hero-content">      <p v-if="dashboard" class="hero-date">{{ displayDay(dashboard.today, false) }} · {{ weekday(dashboard.today) }}</p>
+    <component v-if="season" :is="season.scene" :photo="!!(current && !failed) || daylight" />
+    <Shoreline :photo="!!(current && !failed) || daylight || !!season" :lights="lights" :pulse="flash" />
+    <div class="hero-content">
+      <p v-if="season" class="season-greeting">{{ greeting }}</p>
+      <p v-if="dashboard" class="hero-date">{{ displayDay(dashboard.today, false) }} · {{ weekday(dashboard.today) }}</p>
       <template v-if="dashboard?.togetherSince && dashboard.daysTogether !== null">
         <h1 class="hero-kicker">我们在一起</h1>
         <p class="day-count" :aria-label="`在一起第 ${dashboard.daysTogether} 天`">{{ dashboard.daysTogether.toLocaleString('zh-CN') }} <small>天</small></p>

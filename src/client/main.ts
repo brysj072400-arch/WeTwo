@@ -6,6 +6,8 @@ import { inAndroidApp } from './lib/android.js'
 import './style.css'
 import './night.css'
 import './glass.css'
+import './seasons/controls.css'
+import './seasons/styles.js'
 
 document.documentElement.toggleAttribute('data-native-insets', inAndroidApp)
 createApp(App).use(router).mount('#app')

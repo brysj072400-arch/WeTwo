@@ -3,6 +3,8 @@ import { computed, defineAsyncComponent, onBeforeUnmount, onMounted, ref, watch 
 import { House, SlidersHorizontal, WifiOff } from '@lucide/vue'
 import { liveTopics, type AndroidRelease, type Bootstrap } from '../shared/protocol.js'
 import PrimaryDock from './components/PrimaryDock.vue'
+import { provideSeason } from './seasons/season.js'
+import SeasonSwitch from './seasons/SeasonSwitch.vue'
 import { daylight, still } from './lib/atmosphere.js'
 import Login from './Login.vue'
 import { api, isConnectionError, pluginOptions, profile, readApi, session, unread } from './lib/session.js'
@@ -41,6 +43,8 @@ const welcomeLine = welcomeLines[(new Date().getDate() - 1) % welcomeLines.lengt
 const prompt = ref<InstallPrompt | null>(null)
 const installed = ref(inAndroidApp || window.matchMedia('(display-mode: standalone)').matches || (navigator as Navigator & { standalone?: boolean }).standalone === true)
 const online = useConnection()
+const { active: season, hidden: resting } = provideSeason()
+const seasonNight = computed(() => !!season.value?.night && (!profile.value || (!daylight.value && router.currentRoute.value.path === '/')))
 const updateAvailable = computed(() => online.value && isAndroidUpdate(androidRelease.value))
 const runningEntry = document.querySelector('script[type="module"][src^="/assets/index-"]')?.getAttribute('src')
 const worker = navigator.serviceWorker
@@ -346,7 +350,10 @@ useForegroundPoll(checkPageUpdate, 120, () => Boolean(profile.value))
 
 <template>
   <div class="site" :style="bootstrapTheme" :data-sky="daylight ? 'linen' : 'dusk'" :data-motion="still ? 'quiet' : 'full'"
+    :data-season="season?.id" :data-season-tone="season ? (seasonNight ? 'night' : 'light') : undefined"
+    :data-season-paused="season && resting || undefined"
     :data-view="router.currentRoute.value.path.slice(1) || 'home'">
+    <component v-if="season" :is="season.overlay" :night="seasonNight" :still="still" :paused="resting" />
     <div v-if="loading || error" class="startup-screen">
       <div class="startup-postcard">
         <div class="startup-art" aria-hidden="true"></div>
@@ -371,6 +378,7 @@ useForegroundPoll(checkPageUpdate, 120, () => Boolean(profile.value))
           <PrimaryDock :items="nav" :selected="selectedTab" :unread="pluginOptions('messages') ? unread : 0" />
           <div class="header-tools">
           <span v-if="!online" class="offline-indicator" role="img" aria-label="当前离线" title="当前离线"><WifiOff :size="16" aria-hidden="true" /></span>
+          <SeasonSwitch />
           <RouterLink v-if="pluginOptions('settings')" class="icon-button hut-settings-link" to="/settings" aria-label="小屋设置" title="小屋设置"><SlidersHorizontal :size="20" /></RouterLink>
           <button type="button" class="profile-button" aria-label="我的账号与设备" :aria-describedby="updateAvailable ? 'android-update-dot' : pageUpdateAvailable ? 'page-update-dot' : undefined" @click="openAccount">
             <span class="avatar profile-avatar">{{ Array.from(profile.name)[0] }}<span v-if="updateAvailable" id="android-update-dot" class="profile-update-dot" role="img" aria-label="有安卓新版本"></span><span v-else-if="pageUpdateAvailable" id="page-update-dot" class="profile-update-dot" role="img" aria-label="小屋页面有更新"></span></span>

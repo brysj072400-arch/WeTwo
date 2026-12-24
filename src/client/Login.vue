@@ -2,6 +2,8 @@
 import { computed, ref } from 'vue'
 import { ArrowRight, Eye, EyeOff, Blend, LockKeyhole } from '@lucide/vue'
 import Shoreline from '../../plugins/dashboard/Shoreline.vue'
+import { useSeason } from './seasons/season.js'
+import SeasonSwitch from './seasons/SeasonSwitch.vue'
 import { api, session } from './lib/session.js'
 import { messageOf } from './lib/ui.js'
 
@@ -12,6 +14,7 @@ const visible = ref(false)
 const busy = ref(false)
 const error = ref('')
 const setupNeeded = computed(() => session.value?.setupNeeded)
+const { active: season } = useSeason()
 
 async function login() {
   if (busy.value) return
@@ -29,9 +32,11 @@ async function login() {
 <template>
   <main class="entrance">
     <div class="entrance-art" aria-hidden="true">
-      <Shoreline />
+      <component v-if="season" :is="season.scene" entrance />
+      <Shoreline v-else />
     </div>
     <section class="entrance-card">
+      <SeasonSwitch />
       <div class="brand-symbol" aria-hidden="true"><Blend :size="26" :stroke-width="1.7" /></div>
       <h1>我们俩</h1>
       <p class="entrance-welcome">{{ setupNeeded ? '先给两个人各布置一个账号。' : session?.app.welcome }}</p>

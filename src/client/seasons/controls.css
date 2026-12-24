@@ -1,0 +1,42 @@
+.site .season-switch {
+  display:inline-grid; place-items:center; min-width:44px; min-height:44px; padding:0;
+  background:transparent; border:none; color:inherit; cursor:pointer; border-radius:999px;
+}
+.season-switch span {
+  display:inline-flex; gap:5px; align-items:center; justify-content:center;
+  min-width:36px; height:36px; padding:0 11px; border-radius:99px;
+  background:var(--dock-film); box-shadow:inset 0 0 0 1px var(--dock-rim);
+}
+.season-switch b { font-size:12px; white-space:nowrap; }
+.season-switch[aria-pressed=false] span { color:var(--dock-text); }
+.season-switch[aria-pressed=false] svg { opacity:.65; }
+.entrance-card:has(.season-switch) { position:relative; }
+.entrance-card .season-switch { position:absolute; right:18px; top:16px; }
+.entrance-card .season-switch[aria-pressed=false] span { color:#425373; background:#ebeff7; }
+@media (min-width:761px) {
+  .entrance-card:has(.season-switch) { padding-top:max(64px,5vw); }
+  .header-inner:has(.season-switch) { grid-template-columns:1fr auto minmax(max-content,1fr); gap:10px; }
+}
+@media (max-width:1030px) {
+  .header-tools .season-switch b,.header-tools:has(.season-switch) .profile-name { display:none; }
+  .header-tools .season-switch span { padding:0; }
+}
+@media (min-width:761px) and (max-width:920px) {
+  .site .header-inner:has(.season-switch) { padding-inline:10px; }
+  .site .header-inner:has(.season-switch) .main-nav { width:calc(var(--tabs) * 81px); }
+}
+@media (max-width:760px) {
+  .header-tools .season-switch b { display:inline; }
+  .header-tools .season-switch span { padding:0 10px; }
+  .entrance-card .season-switch { right:17px; top:17px; }
+}
+@media (max-width:359px) {
+  .header-tools .season-switch b { display:none; }
+  .header-tools .season-switch span { padding:0; }
+  .site .header-inner:has(.season-switch) { padding-inline:8px; gap:0; }
+  .site .header-inner:has(.season-switch) .brand { font-size:18px; }
+}
+@media (max-width:310px) {
+  .site .header-inner:has(.season-switch) .pair-symbol { display:none; }
+}
+.site[data-season-paused] *, .site[data-season-paused] *::before, .site[data-season-paused] *::after { animation-play-state:paused !important; }
